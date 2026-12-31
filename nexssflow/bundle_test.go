@@ -5,7 +5,7 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/nexssp/extra/contracts"
+	"github.com/nexssp/flow-extras/contracts"
 	"github.com/nexssp/flow/compiler"
 	"github.com/nexssp/kernel/action"
 )

@@ -1,12 +1,12 @@
-// Package nexssflow exposes Nexss Extra helpers as an opt-in Flow bundle.
+// Package nexssflow exposes Nexss Flow Extras helpers as an opt-in Flow bundle.
 package nexssflow
 
 import (
 	"context"
 	"slices"
 
-	"github.com/nexssp/extra/contracts"
-	extrafs "github.com/nexssp/extra/fs"
+	"github.com/nexssp/flow-extras/contracts"
+	extrafs "github.com/nexssp/flow-extras/fs"
 	"github.com/nexssp/flow/compiler"
 	"github.com/nexssp/kernel/action"
 )

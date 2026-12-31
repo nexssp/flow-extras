@@ -1,4 +1,4 @@
-module github.com/nexssp/extra
+module github.com/nexssp/flow-extras
 
 go 1.27.5
 
