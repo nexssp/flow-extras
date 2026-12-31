@@ -3,7 +3,7 @@ module github.com/nexssp/flow-extras
 go 1.27.5
 
 require (
-	github.com/nexssp/flow v0.0.0
+	github.com/nexssp/flow v0.139.24
 	github.com/nexssp/kernel v1.1.2
 )
 
@@ -21,5 +21,3 @@ require (
 	golang.org/x/text v0.45.0 // indirect
 	golang.org/x/time v0.16.0 // indirect
 )
-
-replace github.com/nexssp/flow => ../flow

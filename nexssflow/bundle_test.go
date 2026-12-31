@@ -5,9 +5,10 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/nexssp/flow-extras/contracts"
 	"github.com/nexssp/flow/compiler"
 	"github.com/nexssp/kernel/action"
+
+	"github.com/nexssp/flow-extras/contracts"
 )
 
 func TestSummaryAction(t *testing.T) {
@@ -16,7 +17,8 @@ func TestSummaryAction(t *testing.T) {
 		Files:    []FileEntry{{RelPath: "src/main.go", Size: 1024, FuncCount: 1}},
 		MaxDepth: 2,
 	})
-	if err != nil || !strings.Contains(got.(string), "TOTAL") {
+	summary, ok := got.(string)
+	if err != nil || !ok || !strings.Contains(summary, "TOTAL") {
 		t.Fatalf("summary = %#v, %v", got, err)
 	}
 }

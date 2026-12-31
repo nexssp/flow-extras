@@ -5,10 +5,11 @@ import (
 	"context"
 	"slices"
 
-	"github.com/nexssp/flow-extras/contracts"
-	extrafs "github.com/nexssp/flow-extras/fs"
 	"github.com/nexssp/flow/compiler"
 	"github.com/nexssp/kernel/action"
+
+	"github.com/nexssp/flow-extras/contracts"
+	extrafs "github.com/nexssp/flow-extras/fs"
 )
 
 const ID = "extra"
@@ -43,9 +44,12 @@ func Bundle(_ map[string]string) compiler.Bundle {
 			Build(),
 	}
 	return compiler.Bundle{
-		ID:         ID,
-		Libraries:  []action.Library{{Name: ID, Actions: actions}},
-		ArgSchemas: compiler.DeriveArgSchemas(actions...),
+		ID:        ID,
+		Libraries: []action.Library{{Name: ID, Actions: actions}},
+		ArgSchemas: map[string][]compiler.ArgFieldSpec{
+			"extra.summary":    {{Name: "max_depth", Kind: compiler.ArgInt}},
+			"extra.pool.names": {{Name: "pool", Kind: compiler.ArgString}},
+		},
 	}
 }
 
