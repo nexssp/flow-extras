@@ -88,6 +88,46 @@ func TestWriteWithPropagatesRunError(t *testing.T) {
 	}
 }
 
+func TestAvailableFor(t *testing.T) {
+	noEnv := func(string) string { return "" }
+	wayland := func(name string) string {
+		if name == "WAYLAND_DISPLAY" {
+			return "wayland-0"
+		}
+		return ""
+	}
+	x11 := func(name string) string {
+		if name == "DISPLAY" {
+			return ":0"
+		}
+		return ""
+	}
+	tests := []struct {
+		name   string
+		goos   string
+		getenv func(string) string
+		lookup lookupFunc
+		want   bool
+	}{
+		{name: "windows clip.exe", goos: "windows", getenv: noEnv, lookup: only("clip.exe"), want: true},
+		{name: "windows clip", goos: "windows", getenv: noEnv, lookup: only("clip"), want: true},
+		{name: "darwin pbcopy", goos: "darwin", getenv: noEnv, lookup: only("pbcopy"), want: true},
+		{name: "darwin missing", goos: "darwin", getenv: noEnv, lookup: only(), want: false},
+		{name: "linux wayland missing env", goos: "linux", getenv: noEnv, lookup: allFound, want: false},
+		{name: "linux wayland", goos: "linux", getenv: wayland, lookup: only("wl-copy"), want: true},
+		{name: "linux x11 xclip", goos: "linux", getenv: x11, lookup: only("xclip"), want: true},
+		{name: "linux x11 xsel", goos: "linux", getenv: x11, lookup: only("xsel"), want: true},
+		{name: "linux x11 missing", goos: "linux", getenv: x11, lookup: only(), want: false},
+	}
+	for _, test := range tests {
+		t.Run(test.name, func(t *testing.T) {
+			if got := availableFor(test.goos, test.getenv, test.lookup); got != test.want {
+				t.Fatalf("availableFor() = %v, want %v", got, test.want)
+			}
+		})
+	}
+}
+
 func only(names ...string) lookupFunc {
 	return func(name string) (string, error) {
 		for _, candidate := range names {

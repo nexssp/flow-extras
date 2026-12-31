@@ -44,7 +44,7 @@ The clipboard bundle is generated with FlowGen from an explicit function
 allowlist:
 
 ```nflow
-@require github.com/nexssp/flow-extras/clipboard@v0.1.2
+@require github.com/nexssp/flow-extras/clipboard@v0.1.3
 
 { text: "hello from NFlow" } -> clipboard.write
 ```

@@ -4,6 +4,7 @@ package clipboard
 import (
 	"context"
 	"fmt"
+	"os"
 	"os/exec"
 	"runtime"
 	"strings"
@@ -34,6 +35,40 @@ type runFunc func(context.Context, commandSpec, string) error
 // Write copies request.Text to the host clipboard through a native command.
 func Write(ctx context.Context, request WriteRequest) (WriteResponse, error) {
 	return writeWith(ctx, request, runtime.GOOS, exec.LookPath, runCommand)
+}
+
+// Available reports whether the current desktop session has a usable clipboard command.
+func Available() bool {
+	return availableFor(runtime.GOOS, os.Getenv, exec.LookPath)
+}
+
+func availableFor(goos string, getenv func(string) string, lookup lookupFunc) bool {
+	switch goos {
+	case "windows":
+		for _, name := range []string{"clip.exe", "clip"} {
+			if _, err := lookup(name); err == nil {
+				return true
+			}
+		}
+		return false
+	case "darwin":
+		_, err := lookup("pbcopy")
+		return err == nil
+	default:
+		if strings.TrimSpace(getenv("WAYLAND_DISPLAY")) != "" {
+			if _, err := lookup("wl-copy"); err == nil {
+				return true
+			}
+		}
+		if strings.TrimSpace(getenv("DISPLAY")) != "" {
+			for _, name := range []string{"xclip", "xsel"} {
+				if _, err := lookup(name); err == nil {
+					return true
+				}
+			}
+		}
+		return false
+	}
 }
 
 func writeWith(ctx context.Context, request WriteRequest, goos string, lookup lookupFunc, run runFunc) (WriteResponse, error) {
