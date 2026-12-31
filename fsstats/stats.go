@@ -1,4 +1,4 @@
-package fs
+package fsstats
 
 import (
 	"fmt"

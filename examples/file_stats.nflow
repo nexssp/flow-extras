@@ -1,5 +1,5 @@
 @description "Use Nexss Flow Extras fs statistics through @require"
-@require ../nexssflow
+@require ../fsstats
 
 {
   files: [

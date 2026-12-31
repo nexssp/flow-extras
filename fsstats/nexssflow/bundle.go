@@ -1,18 +1,16 @@
-// Package nexssflow exposes Nexss Flow Extras helpers as an opt-in Flow bundle.
+// Package nexssflow exposes Nexss Flow Extras fs statistics as an opt-in Flow bundle.
 package nexssflow
 
 import (
 	"context"
-	"slices"
 
 	"github.com/nexssp/flow/compiler"
 	"github.com/nexssp/kernel/action"
 
-	"github.com/nexssp/flow-extras/contracts"
-	extrafs "github.com/nexssp/flow-extras/fs"
+	extrafs "github.com/nexssp/flow-extras/fsstats"
 )
 
-const ID = "extra"
+const ID = "extras_fs"
 
 func init() { compiler.Register(ID, Bundle) }
 
@@ -27,29 +25,18 @@ type SummaryRequest struct {
 	MaxDepth int         `json:"max_depth,omitempty"`
 }
 
-type PoolNamesRequest struct {
-	Pool string `json:"pool"`
-}
-
-// Bundle exposes the extra helpers to Flow through @require.
+// Bundle exposes the extra filesystem statistics helper to Flow through @require.
 func Bundle(_ map[string]string) compiler.Bundle {
 	actions := []action.AnyAction{
 		action.New("extra.summary", summary).
 			Description("Render a token-distribution summary from filesystem stat entries").
 			Tag("extra", "stats").
 			Build(),
-		action.New("extra.pool.names", poolNames).
-			Description("Read pool names from the host-injected contracts pool context").
-			Tag("extra", "pool").
-			Build(),
 	}
 	return compiler.Bundle{
-		ID:        ID,
-		Libraries: []action.Library{{Name: ID, Actions: actions}},
-		ArgSchemas: map[string][]compiler.ArgFieldSpec{
-			"extra.summary":    {{Name: "max_depth", Kind: compiler.ArgInt}},
-			"extra.pool.names": {{Name: "pool", Kind: compiler.ArgString}},
-		},
+		ID:         ID,
+		Libraries:  []action.Library{{Name: ID, Actions: actions}},
+		ArgSchemas: map[string][]compiler.ArgFieldSpec{"extra.summary": {{Name: "max_depth", Kind: compiler.ArgInt}}},
 	}
 }
 
@@ -61,8 +48,4 @@ func summary(_ context.Context, req SummaryRequest) (string, error) {
 		}
 	}
 	return extrafs.GenerateStatsSummary(entries, req.MaxDepth), nil
-}
-
-func poolNames(ctx context.Context, req PoolNamesRequest) ([]string, error) {
-	return slices.Clone(contracts.PoolsFromContext(ctx)[req.Pool]), nil
 }
