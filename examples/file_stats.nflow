@@ -1,0 +1,14 @@
+@description "Use Nexss Extra fs statistics through @require"
+@require ../nexssflow
+
+{
+  files: [
+    { rel_path: "cmd/main.go", size: 2048, func_count: 3 },
+    { rel_path: "internal/core.go", size: 4096, func_count: 5 },
+    { rel_path: "README.md", size: 256, func_count: 0 }
+  ],
+  max_depth: 2
+}
+  -> extra.summary
+
+@assert: len(result) > 0
