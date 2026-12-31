@@ -1,0 +1,4 @@
+@description "Copy text through the optional clipboard library bundle"
+@require ../clipboard
+
+{ text: "NFlow clipboard example" } -> clipboard.write

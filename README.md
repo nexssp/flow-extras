@@ -10,8 +10,10 @@ linked into Flow binaries unless an application imports them explicitly.
 - `fsstats` — filesystem statistics summary helpers (`StatEntry`,
   `GenerateStatsSummary`);
 - `poolctx` — pool context helpers (`WithPools`, `PoolsFromContext`).
+- `clipboard` — host clipboard writer (`Write`, `WriteRequest`, `WriteResponse`);
 - `fsstats/nexssflow` — Flow bundle exposing `extra.summary`;
 - `poolctx/nexssflow` — Flow bundle exposing `extra.pool.names`.
+- `clipboard/nexssflow` — FlowGen-generated bundle exposing `clipboard.write`.
 
 The code was removed from Flow in commit `28ad7b3` after an ecosystem-wide
 reference check found no users. It is preserved here so it can be reintroduced
@@ -37,6 +39,20 @@ Local checkout: run the example from this repository:
 ```
 
 See [`examples/file_stats.nflow`](examples/file_stats.nflow).
+
+The clipboard bundle is generated with FlowGen from an explicit function
+allowlist:
+
+```nflow
+@require github.com/nexssp/flow-extras/clipboard@v0.1.2
+
+{ text: "hello from NFlow" } -> clipboard.write
+```
+
+See [`examples/clipboard.nflow`](examples/clipboard.nflow) and
+[`clipboard/nflowgen.yaml`](clipboard/nflowgen.yaml). The adapter lives in
+`clipboard/nexssflow/genlib_generated.go` and should be regenerated with
+FlowGen when the library contract changes.
 
 The optional bundles publish typed contracts for `max_depth` and `pool`. Each
 package has its own `nexssflow` adapter, so the requirement names the capability

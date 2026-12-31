@@ -1,0 +1,7 @@
+package: github.com/nexssp/flow-extras/clipboard
+namespace: clipboard
+out: nexssflow/genlib_generated.go
+actions:
+  Write:
+    name: clipboard.write
+    description: Copy text to the host system clipboard
