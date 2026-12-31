@@ -11,9 +11,16 @@ linked into Flow binaries unless an application imports them explicitly.
   `GenerateStatsSummary`);
 - `poolctx` — pool context helpers (`WithPools`, `PoolsFromContext`).
 - `clipboard` — host clipboard writer (`Write`, `WriteRequest`, `WriteResponse`);
+- `yamldoc` — comment-preserving YAML document edit and encode helpers;
 - `fsstats/nexssflow` — Flow bundle exposing `extra.summary`;
 - `poolctx/nexssflow` — Flow bundle exposing `extra.pool.names`.
 - `clipboard/nexssflow` — FlowGen-generated bundle exposing `clipboard.write`.
+
+`yamldoc` is a Go library for editing existing YAML node trees without
+discarding comments or ordering. It is intentionally narrower than Flow's
+config loading: loading returns a decoded map, while `yamldoc` keeps a
+document for in-place edits and re-encoding. A typed NFlow adapter can wrap a
+future text-in/text-out patch operation once that contract is defined.
 
 The code was removed from Flow in commit `28ad7b3` after an ecosystem-wide
 reference check found no users. It is preserved here so it can be reintroduced
