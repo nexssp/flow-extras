@@ -12,9 +12,11 @@ linked into Flow binaries unless an application imports them explicitly.
 - `poolctx` — pool context helpers (`WithPools`, `PoolsFromContext`).
 - `clipboard` — host clipboard writer (`Write`, `WriteRequest`, `WriteResponse`);
 - `yamldoc` — comment-preserving YAML document edit and encode helpers;
+- `unidiff` — bounded unified-diff rendering (`UnifiedRequest`, `UnifiedResponse`);
 - `fsstats/nexssflow` — Flow bundle exposing `extra.summary`;
 - `poolctx/nexssflow` — Flow bundle exposing `extra.pool.names`.
 - `clipboard/nexssflow` — FlowGen-generated bundle exposing `clipboard.write`.
+- `unidiff/nexssflow` — FlowGen-generated bundle exposing `unidiff.unified`.
 
 `yamldoc` is a Go library for editing existing YAML node trees without
 discarding comments or ordering. It is intentionally narrower than Flow's

@@ -1,0 +1,7 @@
+package: github.com/nexssp/flow-extras/unidiff
+namespace: unidiff
+out: nexssflow/genlib_generated.go
+actions:
+  Unified:
+    name: unidiff.unified
+    description: Render a bounded unified diff between two text values
